@@ -124,7 +124,7 @@ Examples:
 `No examples provided`
 
 ---
-## List<[String](#String)>\[Autocomplete,GuildCoalition\]
+## List<[String](#String)>\[GuildCoalition,Autocomplete\]
 `No description provided`
 
 `No examples provided`
@@ -160,7 +160,7 @@ A name for a default or custom Locutus coalition
 `No examples provided`
 
 ---
-## String\[Autocomplete,GuildCoalition\]
+## String\[GuildCoalition,Autocomplete\]
 `No description provided`
 
 `No examples provided`
@@ -343,8 +343,39 @@ Examples:
 `No examples provided`
 
 ---
-## ICategorizableChannel
-A categorized discord guild channel name or mention
+## Guild
+A discord guild id. See: <https://en.wikipedia.org/wiki/Template:Discord_server#Getting_Guild_ID>
+
+Examples:
+- 647252780817448972
+---
+## Guild\[Autocomplete\]
+`No description provided`
+
+`No examples provided`
+
+---
+## Set<[Role](#Role)>
+A comma separated list of discord role names or mentions
+
+Examples:
+- @role1,@role2
+---
+## Role
+A discord role name or mention
+
+Examples:
+- @role
+- role
+---
+## Role\[Autocomplete\]
+`No description provided`
+
+`No examples provided`
+
+---
+## TextChannel
+A discord guild channel name or mention
 
 Examples:
 - #channel
@@ -354,6 +385,13 @@ A comma separated list of bot Roles
 
 `No examples provided`
 
+---
+## Map<[Role](#Role), Set<[Role](#Role)>>
+A map of a discord role to a set of roles (comma separated)
+
+Examples:
+- @Role1=@Role2,@Role3
+@role4=@role5,@role6
 ---
 ## OnlineStatus
 A discord user online status
@@ -377,49 +415,11 @@ Options:
 - **OFFLINE**
 - **UNKNOWN**
 ---
-## TextChannel
-A discord guild channel name or mention
+## ICategorizableChannel
+A categorized discord guild channel name or mention
 
 Examples:
 - #channel
----
-## Map<[Role](#Role), Set<[Role](#Role)>>
-A map of a discord role to a set of roles (comma separated)
-
-Examples:
-- @Role1=@Role2,@Role3
-@role4=@role5,@role6
----
-## Guild
-A discord guild id. See: <https://en.wikipedia.org/wiki/Template:Discord_server#Getting_Guild_ID>
-
-Examples:
-- 647252780817448972
----
-## Guild\[Autocomplete\]
-`No description provided`
-
-`No examples provided`
-
----
-## Role
-A discord role name or mention
-
-Examples:
-- @role
-- role
----
-## Role\[Autocomplete\]
-`No description provided`
-
-`No examples provided`
-
----
-## Set<[Role](#Role)>
-A comma separated list of discord role names or mentions
-
-Examples:
-- @role1,@role2
 ---
 ## SpreadSheet
 A google spreadsheet id or url
@@ -452,142 +452,32 @@ A comma separated list of alliance metrics
 `No examples provided`
 
 ---
-## Set<[KingdomAttributeDouble](#KingdomAttributeDouble)>
-A comma separated list of numeric nation attributes
+## DBKingdom
+A kingdom name or id
 
 Examples:
-- score,soldiers
+- locutus
 ---
-## Set<[KingdomOrAllianceOrGuild](#KingdomOrAllianceOrGuild)>
-A comma separated list of nations, alliances and guild ids
-
-Examples:
-- borg,AA:Cataclysm,647252780817448972
----
-## KingdomOrAllianceOrGuild
-A nation or alliance name, url or id, or a guild id
-
-Examples:
-- Borg
-- alliance/id=7452
-- 647252780817448972
----
-## KingdomOrAllianceOrGuild\[Autocomplete\]
+## DBKingdom\[Autocomplete\]
 `No description provided`
 
 `No examples provided`
 
 ---
-## KingdomOrAlliance
-A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
-
-Examples:
-- Borg
-- https://politicsandwar.com/alliance/id=1234
-- aa:1234
----
-## KingdomOrAlliance\[Autocomplete\]
-`No description provided`
+## Set<[DBKingdom](#DBKingdom)>
+A comma separated list of kingdoms
 
 `No examples provided`
 
 ---
-## Set<[KingdomOrAlliance](#KingdomOrAlliance)>
-A comma separated list of nations and alliances
-
-Examples:
-- borg,AA:Cataclysm
----
-## AutoNickOption
-Mode for automatically giving discord nicknames
-
-Options:
-- **FALSE: `No nickname given`**
-- **KINGDOM: `Set to kingomd name`**
-- **DISCORD: `Set to discord name`**
----
-## KingdomAttributeDouble
-A numeric nation attribute. See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
-
-Examples:
-- score
-- ships
-- land
----
-## KingdomAttributeDouble\[Autocomplete\]
-`No description provided`
-
-`No examples provided`
-
----
-## KingdomAttribute
-A nation attribute. See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
-
-Examples:
-- color
-- war_policy
-- continent
----
-## AutoRoleOption
-Mode for automatically giving discord roles
-
-Options:
-- **FALSE: `No roles given`**
-- **ALL: `Roles for the alliance`**
-- **ALLIES: `Roles for allies (e.g. if a coalition server)`**
----
-## HeroType
-Hero class
-
-Options:
-- **VISIONARY**
-- **COMMANDER**
-- **WARMONGER**
-- **MOGUL**
-- **MAGICIAN**
-- **SLAYER**
-- **NECROMANCER**
-- **AUTOMATOR**
-- **FEY**
----
-## Set<[MilitaryUnit](#MilitaryUnit)>
-A comma separated list of MilitaryUnit types
-
-`No examples provided`
-
----
-## TreatyType
-TreatyType class
-
-Options:
-- **WAR**
-- **LAP**
-- **NAP**
-- **MDP**
----
-## AttackOrSpellType
-AttackOrSpellType types
-
-Options:
-- **ATTACK**
-- **SPY**
-- **FIREBALL**
-- **AID**
----
-## KingdomList
-A comma separated list of nations, alliances and filters
-
-Examples:
-- borg,AA:Cataclysm,#position>1
----
-## Set<[AuditType](#AuditType)>
-A comma separated list of audit types
+## Set<[DBAlliance](#DBAlliance)>
+A comma separated list of alliances
 
 `No examples provided`
 
 ---
 ## Coalition
-One of the default Locutus coalition names
+Coalition class
 
 Options:
 - **DNR: `Alliances to inclide members and applicants in the Do Not Raid list`**
@@ -617,179 +507,6 @@ Options:
 - **ALLIES: `Allies`**
 - **MASKED_ALLIANCES: `Additional alliances to mask with (if alliance masking is enabled)`**
 - **WHITELISTED: `Is whitelisted to use bot commands (root admin)`**
----
-## KingdomPlaceholder
-See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
-
-Examples:
-- {nation}
----
-## KingdomPlaceholder\[Autocomplete\]
-`No description provided`
-
-`No examples provided`
-
----
-## Set<[AttackOrSpellType](#AttackOrSpellType)>
-A comma separated list of AttackOrSpellType types
-
-`No examples provided`
-
----
-## Rank
-Rank class
-
-Options:
-- **NONE**
-- **APPLICANT**
-- **MEMBER**
-- **ADMIN**
-- **FOUNDER**
----
-## AuditType
-audit types
-
-Options:
-- **CHECK_RANK**
-- **INACTIVE**
----
-## MilitaryUnit
-MilitaryUnit types
-
-Options:
-- **SOLDIERS**
-- **CAVALRY**
-- **ARCHER**
-- **ELITE**
-- **GOLD**
-- **LAND**
-- **DEVELOPED_LAND**
-- **MANA**
-- **EXP**
-- **BATTLE_POINTS**
----
-## AllianceMetric
-A locutus metric for alliances
-
-Options:
-- **LAND**
-- **LAND_AVG**
-- **MEMBERS**
-- **MEMBERS_ACTIVE_1W**
-- **VM**
-- **INACTIVE_1W**
-- **VM_PCT**
-- **INACTIVE_PCT**
-- **ATTACK**
-- **ATTACK_AVG**
-- **DEFENSE**
-- **DEFENSE_AVG**
-- **DAILY_STRENGTH_KILLS**
-- **DAILY_STRENGTH_LOSSES**
-- **DAILY_STRENGTH_NET**
-- **DAILY_LAND_GAIN_ABS**
-- **DAILY_LAND_LOSS_ABS**
-- **DAILY_LAND_NET**
-- **LEVEL**
-- **SPELLS_CAST**
-- **SPELLS_RECEIVED**
-- **ATTACKS_DECLARED**
-- **ATTACKS_RECEIVED**
-- **SUPPORT_SOLDIERS**
-- **SUPPORT_GOLD**
-- **HERO_LEVEL_AVG**
-- **ALERT_LEVEL_AVG**
-- **RESOURCE_LEVEL_AVG**
-- **SPELL_LEVEL_AVG**
----
-## AllianceMetric\[Autocomplete\]
-`No description provided`
-
-Options:
-- **LAND**
-- **LAND_AVG**
-- **MEMBERS**
-- **MEMBERS_ACTIVE_1W**
-- **VM**
-- **INACTIVE_1W**
-- **VM_PCT**
-- **INACTIVE_PCT**
-- **ATTACK**
-- **ATTACK_AVG**
-- **DEFENSE**
-- **DEFENSE_AVG**
-- **DAILY_STRENGTH_KILLS**
-- **DAILY_STRENGTH_LOSSES**
-- **DAILY_STRENGTH_NET**
-- **DAILY_LAND_GAIN_ABS**
-- **DAILY_LAND_LOSS_ABS**
-- **DAILY_LAND_NET**
-- **LEVEL**
-- **SPELLS_CAST**
-- **SPELLS_RECEIVED**
-- **ATTACKS_DECLARED**
-- **ATTACKS_RECEIVED**
-- **SUPPORT_SOLDIERS**
-- **SUPPORT_GOLD**
-- **HERO_LEVEL_AVG**
-- **ALERT_LEVEL_AVG**
-- **RESOURCE_LEVEL_AVG**
-- **SPELL_LEVEL_AVG**
----
-## KingdomFilter
-A comma separated list of filters (can include nations and alliances)
-
-Examples:
-- #position>1,#cities<=5
----
-## Set<[KingdomAttribute](#KingdomAttribute)>
-A comma separated list of nation attributes
-
-Examples:
-- warpolicy,color
----
-## ClearRolesEnum
-Types of users to clear roles of
-
-Options:
-- **UNUSED**
-- **ALLIANCE**
-- **UNREGISTERED**
----
-## ClearRolesEnum\[Autocomplete\]
-`No description provided`
-
-Options:
-- **UNUSED**
-- **ALLIANCE**
-- **UNREGISTERED**
----
-## EnemyAlertChannelMode
-An alert mode for the ENEMY_ALERT_CHANNEL when enemies leave alert levels
-
-Options:
-- **PING_STRONGER_USERS_IN_RANGE**
-- **PING_USERS_IN_RANGE**
-- **PING_ROLE_IN_RANGE**
-- **PING_ROLE_ALL**
----
-## DBKingdom
-A kingdom name or id
-
-Examples:
-- locutus
----
-## DBKingdom\[Autocomplete\]
-`No description provided`
-
-`No examples provided`
-
----
-## Set<[DBKingdom](#DBKingdom)>
-A comma separated list of kingdoms
-
-`No examples provided`
-
 ---
 ## DBAlliance
 An alliance name or id
@@ -871,11 +588,294 @@ Examples:
 `No examples provided`
 
 ---
-## Set<[DBAlliance](#DBAlliance)>
-A comma separated list of alliances
+## Set<[KingdomAttributeDouble](#KingdomAttributeDouble)>
+A comma separated list of numeric nation attributes
+
+Examples:
+- score,soldiers
+---
+## EnemyAlertChannelMode
+An alert mode for the ENEMY_ALERT_CHANNEL when enemies leave alert levels
+
+Options:
+- **PING_STRONGER_USERS_IN_RANGE**
+- **PING_USERS_IN_RANGE**
+- **PING_ROLE_IN_RANGE**
+- **PING_ROLE_ALL**
+---
+## KingdomOrAllianceOrGuild
+A nation or alliance name, url or id, or a guild id
+
+Examples:
+- Borg
+- alliance/id=7452
+- 647252780817448972
+---
+## KingdomOrAllianceOrGuild\[Autocomplete\]
+`No description provided`
 
 `No examples provided`
 
+---
+## Set<[KingdomOrAllianceOrGuild](#KingdomOrAllianceOrGuild)>
+A comma separated list of nations, alliances and guild ids
+
+Examples:
+- borg,AA:Cataclysm,647252780817448972
+---
+## KingdomAttributeDouble
+A numeric nation attribute. See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
+
+Examples:
+- score
+- ships
+- land
+---
+## KingdomAttributeDouble\[Autocomplete\]
+`No description provided`
+
+`No examples provided`
+
+---
+## KingdomAttribute
+A nation attribute. See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
+
+Examples:
+- color
+- war_policy
+- continent
+---
+## Set<[KingdomOrAlliance](#KingdomOrAlliance)>
+A comma separated list of nations and alliances
+
+Examples:
+- borg,AA:Cataclysm
+---
+## KingdomOrAlliance
+A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+
+Examples:
+- Borg
+- https://politicsandwar.com/alliance/id=1234
+- aa:1234
+---
+## KingdomOrAlliance\[Autocomplete\]
+`No description provided`
+
+`No examples provided`
+
+---
+## HeroType
+Hero class
+
+Options:
+- **VISIONARY**
+- **COMMANDER**
+- **WARMONGER**
+- **MOGUL**
+- **MAGICIAN**
+- **SLAYER**
+- **NECROMANCER**
+- **AUTOMATOR**
+- **FEY**
+---
+## AutoNickOption
+Mode for automatically giving discord nicknames
+
+Options:
+- **FALSE: `No nickname given`**
+- **KINGDOM: `Set to kingomd name`**
+- **DISCORD: `Set to discord name`**
+---
+## TreatyType
+TreatyType class
+
+Options:
+- **WAR**
+- **LAP**
+- **NAP**
+- **MDP**
+---
+## Rank
+Rank class
+
+Options:
+- **NONE**
+- **APPLICANT**
+- **MEMBER**
+- **ADMIN**
+- **FOUNDER**
+---
+## KingdomPlaceholder
+See: <https://github.com/xdnw/locutus/wiki/Kingdom-Filters>
+
+Examples:
+- {nation}
+---
+## KingdomPlaceholder\[Autocomplete\]
+`No description provided`
+
+`No examples provided`
+
+---
+## AutoRoleOption
+Mode for automatically giving discord roles
+
+Options:
+- **FALSE: `No roles given`**
+- **ALL: `Roles for the alliance`**
+- **ALLIES: `Roles for allies (e.g. if a coalition server)`**
+---
+## AttackOrSpellType
+AttackOrSpellType types
+
+Options:
+- **ATTACK**
+- **SPY**
+- **FIREBALL**
+- **AID**
+---
+## KingdomList
+A comma separated list of nations, alliances and filters
+
+Examples:
+- borg,AA:Cataclysm,#position>1
+---
+## Set<[MilitaryUnit](#MilitaryUnit)>
+A comma separated list of MilitaryUnit types
+
+`No examples provided`
+
+---
+## Set<[AuditType](#AuditType)>
+A comma separated list of audit types
+
+`No examples provided`
+
+---
+## Set<[AttackOrSpellType](#AttackOrSpellType)>
+A comma separated list of AttackOrSpellType types
+
+`No examples provided`
+
+---
+## Set<[KingdomAttribute](#KingdomAttribute)>
+A comma separated list of nation attributes
+
+Examples:
+- warpolicy,color
+---
+## AuditType
+audit types
+
+Options:
+- **CHECK_RANK**
+- **INACTIVE**
+---
+## MilitaryUnit
+MilitaryUnit types
+
+Options:
+- **SOLDIERS**
+- **CAVALRY**
+- **ARCHER**
+- **ELITE**
+- **GOLD**
+- **LAND**
+- **DEVELOPED_LAND**
+- **MANA**
+- **EXP**
+- **BATTLE_POINTS**
+---
+## KingdomFilter
+A comma separated list of filters (can include nations and alliances)
+
+Examples:
+- #position>1,#cities<=5
+---
+## AllianceMetric
+A locutus metric for alliances
+
+Options:
+- **LAND**
+- **LAND_AVG**
+- **MEMBERS**
+- **MEMBERS_ACTIVE_1W**
+- **VM**
+- **INACTIVE_1W**
+- **VM_PCT**
+- **INACTIVE_PCT**
+- **ATTACK**
+- **ATTACK_AVG**
+- **DEFENSE**
+- **DEFENSE_AVG**
+- **DAILY_STRENGTH_KILLS**
+- **DAILY_STRENGTH_LOSSES**
+- **DAILY_STRENGTH_NET**
+- **DAILY_LAND_GAIN_ABS**
+- **DAILY_LAND_LOSS_ABS**
+- **DAILY_LAND_NET**
+- **LEVEL**
+- **SPELLS_CAST**
+- **SPELLS_RECEIVED**
+- **ATTACKS_DECLARED**
+- **ATTACKS_RECEIVED**
+- **SUPPORT_SOLDIERS**
+- **SUPPORT_GOLD**
+- **HERO_LEVEL_AVG**
+- **ALERT_LEVEL_AVG**
+- **RESOURCE_LEVEL_AVG**
+- **SPELL_LEVEL_AVG**
+---
+## AllianceMetric\[Autocomplete\]
+`No description provided`
+
+Options:
+- **LAND**
+- **LAND_AVG**
+- **MEMBERS**
+- **MEMBERS_ACTIVE_1W**
+- **VM**
+- **INACTIVE_1W**
+- **VM_PCT**
+- **INACTIVE_PCT**
+- **ATTACK**
+- **ATTACK_AVG**
+- **DEFENSE**
+- **DEFENSE_AVG**
+- **DAILY_STRENGTH_KILLS**
+- **DAILY_STRENGTH_LOSSES**
+- **DAILY_STRENGTH_NET**
+- **DAILY_LAND_GAIN_ABS**
+- **DAILY_LAND_LOSS_ABS**
+- **DAILY_LAND_NET**
+- **LEVEL**
+- **SPELLS_CAST**
+- **SPELLS_RECEIVED**
+- **ATTACKS_DECLARED**
+- **ATTACKS_RECEIVED**
+- **SUPPORT_SOLDIERS**
+- **SUPPORT_GOLD**
+- **HERO_LEVEL_AVG**
+- **ALERT_LEVEL_AVG**
+- **RESOURCE_LEVEL_AVG**
+- **SPELL_LEVEL_AVG**
+---
+## ClearRolesEnum
+Types of users to clear roles of
+
+Options:
+- **UNUSED**
+- **ALLIANCE**
+- **UNREGISTERED**
+---
+## ClearRolesEnum\[Autocomplete\]
+`No description provided`
+
+Options:
+- **UNUSED**
+- **ALLIANCE**
+- **UNREGISTERED**
 ---
 ## void\[Autoparse\]
 `No description provided`

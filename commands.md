@@ -17,7 +17,7 @@ For `who <kingdoms> [-l list]`
 
 Slash: `/who kingdoms:Dawnbreak list:True`
 
-Message: `$who Rose -l`
+Message: `$who Dawnbreak -l`
 
 ---
 
@@ -900,8 +900,6 @@ Save or paste a stored message
 `This command is public`
 
 Set your api and bot key for the bot
-Your API key can be found on the account page: <https://politicsandwar.com/account/>
-See: <https://forms.gle/KbszjAfPVVz3DX9A7> and DM <@258298021266063360> to get a bot key
 
 **Arguments:**
 
@@ -920,7 +918,7 @@ Login to allow the bot to run scripts through your account
 
 `<username>` - [String](https://github.com/xdnw/Trocutus/wiki/Arguments#String)
 
-> Your username (i.e. email) for Politics And War
+> Your username (i.e. email) for Trounced
 > (A single line of text)
 
 `<password>` - [String](https://github.com/xdnw/Trocutus/wiki/Arguments#String)
@@ -2464,6 +2462,21 @@ Map roles that can be assigned (or removed). See `/role assignable create` /role
 
 ## /settings_war_alerts DEFENSE_WAR_CHANNEL
 The #channel to receive alerts for defensive wars
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](https://github.com/xdnw/Trocutus/wiki/Arguments#MessageChannel)
+
+> A discord channel name or mention
+
+**Required Permissions:**
+
+<details><summary>RolePermission(value: { ADMIN })</summary><p>Must have the provided bot roles on discord<br>If <code>any</code> is set then you only need one of the roles instead of all<br>If <code>root</code> is set you need the role on the this bot server<br>If <code>guild</code> is set you need the role in the guild matching that id<br>If <code>alliance</code> is set you need the role in the guild for that alliance</p></details>
+
+---
+
+## /settings_war_alerts DEFENSIVE_SPY_CHANNEL
+The #channel to receive alerts for offensive spy ops
 
 **Arguments:**
 
